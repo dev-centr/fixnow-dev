@@ -1,0 +1,20 @@
+= 2026-12-07
+
+== Terser lockfile refresh
+
+Dependabot bumped transitive `terser` from 5.46.0 to 5.51.4 in `pnpm-lock.yaml` (see GitHub PR #12).
+
+=== Scope
+
+* Lockfile-only; `terser` is not declared in `package.json`.
+* No changes to FixNow routes, Gemini scoring, or Antora pages.
+
+=== Dependency paths
+
+* *Vite* — `vite` lists `terser` as an optional peer for Terser-based minification (`vite.config.ts` does not enable it; production client builds use Vite's default minifier).
+* *Nitro / SolidStart* — `@solidjs/start` → `nitropack` → `@rollup/plugin-terser` → `terser` for server production bundling.
+
+=== Upstream notes (informational)
+
+Terser 5.51.x includes minification correctness fixes and adjusts source-map behavior when input source maps are present (`includeSources` must be set explicitly to embed sources).
+These affect toolchain output only, not runtime application behavior.
