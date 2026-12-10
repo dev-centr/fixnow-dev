@@ -1,0 +1,22 @@
+= 2026-12-10
+
+== Cross-spawn lockfile refresh
+
+Dependabot bumped transitive `cross-spawn` from 7.0.6 to 7.1.2 in `pnpm-lock.yaml` (see GitHub PR #15).
+
+=== Scope
+
+* Lockfile-only; `cross-spawn` is not declared in `package.json`.
+* No changes to FixNow routes, Gemini scoring, or Antora pages.
+
+=== Dependency paths
+
+* *Nitro dev server* — `@solidjs/vite-plugin-nitro-2` (declared in `package.json`) → `nitropack` → `listhen` → `clipboardy` → `execa` → `cross-spawn` for subprocess spawning during local development.
+* *Nitro production archive* — `nitropack` → `archiver` → `archiver-utils` → `glob` → `foreground-child` → `cross-spawn` when bundling server output.
+
+=== Upstream notes (informational)
+
+The 7.0.6 → 7.1.2 span includes Windows-only security hardening in `cross-spawn` 7.1.0–7.1.1 (command-injection fixes for `cmd.exe` / batch-file spawning; see upstream GHSA advisories in Dependabot PR #15).
+7.1.2 additionally fixes a Windows regression from 7.1.x: batch files resolved from `PATH` are executed using their resolved path so `%~dp0` points at the batch file's directory again (for example Gradle launchers spawned by toolchain wrappers).
+
+Linux and macOS CI hosts are unaffected by the batch-path fix; the security fixes matter when Nitro or listhen spawn Windows batch shims during local development on Windows.
