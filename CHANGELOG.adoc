@@ -4,6 +4,11 @@
 Timeline of notable FixNow changes.
 Detailed notes live under link:changelog-details/[changelog-details/].
 
+== 2026-12-17 — Dependency refresh
+
+* Bumped direct `vite` from `^7.3.1` to `^7.3.8` in `package.json` and synced `pnpm-lock.yaml` (SolidStart dev/build, Tailwind Vite plugin, Nitro preset).
+* Detail: link:changelog-details/2026-12-17%20-%20vite%207.3.8%20dependency%20refresh.adoc[Vite 7.3.8 dependency refresh].
+
 == 2026-11-15
 
 === README contents list
