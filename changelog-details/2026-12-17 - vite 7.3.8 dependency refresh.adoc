@@ -1,0 +1,23 @@
+= 2026-12-17
+
+== Vite 7.3.8 dependency refresh
+
+Dependabot bumped direct `vite` from `^7.3.1` to `^7.3.8` in `package.json` and refreshed `pnpm-lock.yaml` (see GitHub PR #17).
+
+=== Scope
+
+* Runtime and API surface unchanged; `vite.config.ts` is unchanged.
+* Affects local `pnpm dev` / `pnpm preview` and the Vite-powered client build in `pnpm build`.
+* No changes to FixNow routes, Gemini scoring, or Antora pages beyond this changelog.
+
+=== Consumers in this repo
+
+* Declared dependency — `vite` in `package.json` (`dev`, `build`, `start`, `preview` scripts).
+* *SolidStart* — `@solidjs/start` → `vite-plugin-solid` → `vite`.
+* *Nitro preset* — `@solidjs/vite-plugin-nitro-2` → `vite` (Netlify server bundle).
+* *Tailwind* — `@tailwindcss/vite` (devDependency) → `vite`.
+
+=== Upstream notes (informational)
+
+Patch releases between 7.3.1 and 7.3.8 include dev-server and resolver hardening (filesystem sandbox checks on optimized dependencies and env transport, Windows alternate-data-stream and UNC-path rejection for editor middleware, `safeModulePaths` tracking module ids instead of URLs, and escaping ids in virtual module resolution).
+Production Netlify output is still produced by Nitro/Rollup; the highest impact for FixNow is keeping local development servers on a current Vite 7.3.x patch.

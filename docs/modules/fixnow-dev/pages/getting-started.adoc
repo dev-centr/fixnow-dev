@@ -6,6 +6,7 @@
 
 * Node.js 22 or newer
 * link:https://pnpm.io/[pnpm] (via Corepack is fine)
+* link:https://vite.dev/[Vite] 7.3.x (declared in `package.json`; powers `pnpm dev` and the client portion of `pnpm build`)
 * A Google AI Studio / Gemini API key for live scoring
 * Optional GitHub token for higher API rate limits when fetching issues
 
