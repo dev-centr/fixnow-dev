@@ -1,5 +1,6 @@
 .FixNow
 * xref:index.adoc[Overview]
+* xref:changelog.adoc[Changelog]
 * xref:getting-started.adoc[Getting Started]
 * xref:ai-evaluation.adoc[AI Evaluation]
 * xref:api.adoc[API Reference]

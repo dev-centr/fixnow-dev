@@ -1,0 +1,26 @@
+= Changelog
+:changelog-scope: component
+:toclevels: 3
+
+Timeline of notable FixNow changes. Detail pages live under `changelog-details/`.
+
+== 2026-11-15
+
+=== README contents list
+
+* The README contents list now sits under the header inside the expander.
+* Detail: xref:changelog-details/2026-11-15 - readme-contents-list.adoc[README contents list].
+
+== 2026-10-06
+
+=== Dependency refresh
+
+* Refreshed deprecated transitive `@ungap/structured-clone` to 1.4.0 within its existing range, and synced `pnpm-lock.yaml` with the `@chenglou/pretext` dependency already declared in `package.json`.
+
+== 2026-07-30
+
+=== Docs hub integration and org transfer
+
+* Transferred repository from `AMDphreak/fixnow-dev` to `dev-centr/fixnow-dev`.
+* Added Antora component under `docs/` and registered it on docs.devcentr.org.
+* Detail: xref:changelog-details/2026-07-30 - Docs hub integration and org transfer.adoc[Docs hub integration and org transfer].

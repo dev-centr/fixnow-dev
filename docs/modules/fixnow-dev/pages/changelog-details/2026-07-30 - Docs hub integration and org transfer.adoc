@@ -1,5 +1,9 @@
-= Docs hub integration and org transfer
+= 2026-07-30
+:hide-page:
+:navtree-parent: changelog.adoc
 :description: Moved FixNow into Dev-Centr and published Antora docs on the org hub.
+
+== Docs hub integration and org transfer
 
 == Summary
 

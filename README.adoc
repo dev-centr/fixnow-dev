@@ -110,7 +110,7 @@ link:#readme-top[back to top]
 
 == Changelog
 
-See link:CHANGELOG.adoc[CHANGELOG.adoc] for the project timeline.
+See the published changelog at https://docs.devcentr.org/tools/fixnow-dev/changelog/ (source: link:docs/modules/fixnow-dev/pages/changelog.adoc[changelog.adoc]).
 
 == Contact
 
