@@ -1,0 +1,29 @@
+= 2026-12-21
+:hide-page:
+:navtree-parent: changelog.adoc
+:description: Dependabot refresh of baseline-browser-mapping in the lockfile.
+
+== Baseline-browser-mapping lockfile refresh
+
+Dependabot bumped transitive `baseline-browser-mapping` from 2.10.0 to 2.11.46 in `pnpm-lock.yaml` (GitHub PR #20).
+
+=== Scope
+
+* Lockfile-only; `baseline-browser-mapping` is not declared in `package.json`.
+* No changes to FixNow routes, Gemini scoring, or application-facing APIs.
+* `pnpm build` succeeds after the bump (Vite 7.3.1 client and SSR bundles).
+
+=== Dependency paths
+
+* *SolidStart / Vite compile pipeline* — `@solidjs/start` and `vite-plugin-solid` depend on `@babel/core`, which uses `@babel/helper-compilation-targets`.
+* *Browser target data* — `@babel/helper-compilation-targets` → `browserslist@4.28.1` → `baseline-browser-mapping` for up-to-date baseline browser lists when Babel chooses transpilation targets.
+
+=== Lockfile collateral
+
+The same Dependabot lockfile refresh may re-resolve optional peers (for example `supports-color` on Babel and Nitro subtrees, or `srvx` variants on `crossws` / `h3`).
+Those edits are pnpm snapshot metadata only; they do not change FixNow runtime behavior.
+
+=== Upstream notes (informational)
+
+`baseline-browser-mapping` ships refreshed Mozilla Baseline / compat data consumed by `browserslist` and tools that call `npx update-browserslist-db`.
+Keeping the mapping current helps local and CI builds pick accurate default browser targets without changing `package.json` browserslist config (this repo does not define a root `.browserslistrc`).
