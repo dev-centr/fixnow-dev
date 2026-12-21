@@ -16,7 +16,7 @@
     "lucide-solid": "^1.7.0",
     "solid-js": "^1.9.5",
     "vite": "^7.0.0",
-    "@chenglou/pretext": "^0.0.4"
+    "@chenglou/pretext": "^0.0.5"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.7",
