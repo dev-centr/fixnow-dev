@@ -1,0 +1,23 @@
+= 2026-12-21
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Pretext 0.0.5 dependency refresh
+
+Dependabot bumped direct `@chenglou/pretext` from `^0.0.4` to `^0.0.5` in `package.json` and refreshed `pnpm-lock.yaml` (see GitHub PR #19).
+
+=== Scope
+
+* Direct dependency only; nothing under `src/` imports `@chenglou/pretext` yet.
+* FixNow routes, Gemini scoring, Vite/SolidStart build config, and Antora pages are unchanged aside from this changelog.
+* When wired in, Pretext is intended for browser-like rich text and `pre-wrap` line breaking (upstream release 0.0.5 adds CJK `keep-all` support, `rich-inline` helpers, and layout hardening on long mixed-script inputs).
+
+=== Lockfile collateral
+
+`pnpm install` on this bump also re-linked optional peers (`supports-color` on several Babel/Nitro-related packages) and dropped unused optional `srvx@0.11.8` snapshots in favor of the existing `srvx@0.9.8` path used by `crossws` / `h3`.
+These are resolver churn only; runtime dependency versions for FixNow's declared stack are unchanged.
+
+=== Upstream notes (informational)
+
+Release 0.0.5 focuses on geometry-first line helpers, inline rich text utilities, `wordBreak: 'keep-all'` in `prepare()`, and linear-time fixes for degenerate breaking inputs.
+See the package changelog at link:https://github.com/chenglou/pretext/blob/main/CHANGELOG.md[@chenglou/pretext CHANGELOG].

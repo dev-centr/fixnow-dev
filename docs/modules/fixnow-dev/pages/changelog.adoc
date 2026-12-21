@@ -4,6 +4,13 @@
 
 Timeline of notable FixNow changes. Detail pages live under `changelog-details/`.
 
+== 2026-12-21
+
+=== Pretext dependency refresh
+
+* Bumped direct `@chenglou/pretext` from `^0.0.4` to `^0.0.5` in `package.json` and refreshed `pnpm-lock.yaml` (Dependabot PR #19).
+* Detail: xref:changelog-details/2026-12-21 - pretext 0.0.5 dependency refresh.adoc[Pretext 0.0.5 dependency refresh].
+
 == 2026-11-15
 
 === README contents list
