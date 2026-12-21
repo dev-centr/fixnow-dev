@@ -1,0 +1,30 @@
+= 2026-12-21
+:hide-page:
+:navtree-parent: changelog.adoc
+:description: Dependabot refresh of PostCSS in the lockfile.
+
+== postcss lockfile refresh
+
+Dependabot bumped transitive `postcss` from 8.5.6 to 8.5.35 in `pnpm-lock.yaml` (GitHub PR #25).
+
+=== Scope
+
+* Lockfile-only; `postcss` is not declared in `package.json`.
+* No changes to FixNow routes, Gemini scoring, or application-facing APIs.
+* `pnpm build` succeeds after the bump (Vite 7.3.1 client and SSR bundles).
+
+=== Dependency paths
+
+* *Vite* — `vite` depends on `postcss` for CSS processing during dev and production builds (Tailwind v4 is wired through `@tailwindcss/vite` on the same Vite pipeline).
+
+PostCSS also resolves `nanoid` and `source-map-js` for map and identifier generation; those versions move with this bump in the lockfile only.
+
+=== Lockfile collateral
+
+The same Dependabot lockfile refresh may re-resolve optional peers (for example `supports-color` on Babel and Nitro subtrees, or `srvx` variants on `crossws` / `h3`).
+Those edits are pnpm snapshot metadata only; they do not change FixNow runtime behavior.
+
+=== Upstream notes (informational)
+
+PostCSS 8.x is the CSS transform layer used by Vite for `@import`, nesting, and plugin pipelines.
+This patch-line bump keeps the toolchain on the current 8.5 release series; no FixNow source files import PostCSS directly.

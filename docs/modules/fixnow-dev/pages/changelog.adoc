@@ -4,6 +4,13 @@
 
 Timeline of notable FixNow changes. Detail pages live under `changelog-details/`.
 
+== 2026-12-21
+
+=== postcss lockfile refresh
+
+* Bumped transitive `postcss` from 8.5.6 to 8.5.35 in `pnpm-lock.yaml` (Vite CSS processing in the build pipeline).
+* Detail: xref:changelog-details/2026-12-21 - postcss lockfile refresh.adoc[postcss lockfile refresh].
+
 == 2026-11-15
 
 === README contents list
